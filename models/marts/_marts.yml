@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "One row per valid Chicago taxi trip (zero-distance and zero-duration trips excluded). Grain: trip_id."
+    columns:
+      - name: trip_id
+        description: "Unique identifier for each trip. The grain of this table."
+        tests:
+          - unique
+          - not_null
+      - name: payment_type_key
+        description: "Surrogate key referencing dim_payment_type."
+        tests:
+          - relationships:
+              to: ref('dim_payment_type')
+              field: payment_type_key
+      - name: company_key
+        description: "Surrogate key referencing dim_company."
+        tests:
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+
+  - name: dim_payment_type
+    description: "One row per distinct payment type."
+    columns:
+      - name: payment_type_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_company
+    description: "One row per distinct taxi company."
+    columns:
+      - name: company_key
+        tests:
+          - unique
+          - not_null
