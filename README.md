@@ -1,6 +1,6 @@
 # Chicago Taxi Trips — dbt + BigQuery Dimensional Model
 
-A small, production-shaped analytics-engineering project: a tested, documented star schema built with dbt Core on BigQuery, using the public bigquery-public-data.chicago_taxi_trips dataset. This is my first dbt/BigQuery project; the modelling experience behind it comes from four years of T-SQL, dimensional modelling, and Power BI semantic models on Microsoft Fabric/Azure.
+A small, production-shaped analytics-engineering project: a tested, documented star schema built with dbt Core on BigQuery, using the public bigquery-public-data.chicago_taxi_trips dataset. This is my dbt/BigQuery project; the modelling experience behind it comes from four years of T-SQL, dimensional modelling, and Power BI semantic models on Microsoft Fabric/Azure.
 
 ## Architecture
 
